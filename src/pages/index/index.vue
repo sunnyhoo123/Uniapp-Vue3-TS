@@ -8,6 +8,7 @@ import CategoryPanel from './components/CategoryPanel.vue'
 import HotPanel from './components/HotPanel.vue'
 import PageSkeleton from './components/PageSkeleton.vue'
 import { useGuessList } from '@/composables'
+import { http } from '@/utils/http'
 
 // 获取轮播图数据
 const bannerList = ref<BannerItem[]>([])
@@ -35,6 +36,9 @@ const isLoading = ref(false)
 
 // 页面加载
 onLoad(async () => {
+  // 例如后端是 GET /users，则：
+  // const res = await http({ method: 'GET', url: '/health' })
+  // console.log(res, '+++')
   isLoading.value = true
   await Promise.all([getHomeBannerData(), getHomeCategoryData(), getHomeHotData()])
   isLoading.value = false

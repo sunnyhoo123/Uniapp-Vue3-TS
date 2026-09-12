@@ -12,7 +12,9 @@
 
 import { useMemberStore } from '@/stores'
 
-const baseURL = 'https://pcapi-xiaotuxian-front-devtest.itheima.net'
+/** 开发默认走本地 mini-wechat-api，生产见 .env.production */
+const baseURL =
+  import.meta.env.VITE_API_BASE_URL || 'https://pcapi-xiaotuxian-front-devtest.itheima.net'
 
 // 添加拦截器
 const httpInterceptor = {
